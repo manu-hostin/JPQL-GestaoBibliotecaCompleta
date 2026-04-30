@@ -1,0 +1,13 @@
+package com.jpql.biblioteca.mapper;
+
+import com.jpql.biblioteca.dto.livro.LivroReq;
+import com.jpql.biblioteca.model.Livro;
+
+public class LivroMapper {
+
+    public Livro paraEntidade (LivroReq req){
+        return new Livro (
+        );
+    }
+    
+}

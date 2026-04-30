@@ -1,0 +1,43 @@
+package com.jpql.biblioteca.mapper;
+
+import java.util.List;
+
+import org.springframework.stereotype.Component;
+
+import com.jpql.biblioteca.dto.livro.LivroReq;
+import com.jpql.biblioteca.dto.livro.LivroResp;
+import com.jpql.biblioteca.model.Autor;
+import com.jpql.biblioteca.model.Editora;
+import com.jpql.biblioteca.model.Livro;
+
+@Component
+public class LivroMapper {
+
+    public Livro paraEntidade (LivroReq req, Editora editora, List<Autor> autores){
+        Livro livro = new Livro();
+        
+        livro.setTitulo(req.titulo());
+        livro.setIsbn(req.isbn());
+        livro.setPreco(req.preco());
+        livro.setDataPublicacao(req.dataPublicacao());
+        livro.setCategoria(req.categoria());
+
+        livro.setEditora(editora);
+        livro.setAutores(autores);
+
+        return livro;
+    }
+    
+    public LivroResp paraResposta (Livro livro) {
+        LivroResp livroResp = new LivroResp();
+
+        livroResp.id();
+        livroResp.titulo();
+        livroResp.isbn();
+        livroResp.preco();
+        livroResp.dataPublicacao();
+        livroResp.categoria();
+        livroResp.
+    }
+
+}
