@@ -1,0 +1,74 @@
+package com.jpql.biblioteca.controller;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jpql.biblioteca.dto.livro.LivroReq;
+import com.jpql.biblioteca.dto.livro.LivroResp;
+import com.jpql.biblioteca.service.LivroService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/livros")
+@RequiredArgsConstructor
+public class LivroController {
+    
+    private final LivroService service;
+
+    @PostMapping
+    public ResponseEntity<LivroResp> cadastrarLivro (@Valid @RequestBody LivroReq req) {
+        return ResponseEntity.status(HttpStatus.ACCEPTED)
+            .body(service.cadastrarLivro(req));
+    }
+
+    @GetMapping("/{titulo}")
+    public ResponseEntity<LivroResp> buscarPorTitulo (@PathVariable String titulo) {
+        return ResponseEntity.status(HttpStatus.OK)
+            .body(service.buscarPorTitulo(titulo));
+    }
+
+    @GetMapping("/{categoria}/preco/{preco}")
+    public ResponseEntity<List<LivroResp>> buscarPorCategoriaPreco (@PathVariable String categoria,
+                                                                    @PathVariable BigDecimal preco) {
+        return ResponseEntity.status(HttpStatus.OK)
+            .body(service.buscarPorCategoriaEPreco(categoria, preco));
+    }
+
+    @GetMapping("/{preco1}/{preco2}")
+    public ResponseEntity<List<LivroResp>> buscarEntrePrecos (@PathVariable BigDecimal preco1, @PathVariable BigDecimal preco2){
+        return ResponseEntity.status(HttpStatus.OK)
+            .body(service.buscarEntrePrecos(preco1, preco2));
+    }
+
+    @GetMapping("/categorias")
+    public ResponseEntity<List<LivroResp>> buscarPorCategorias (@RequestParam List<String> categorias) {
+        return ResponseEntity.status(HttpStatus.OK)
+            .body(service.buscarPorCategorias(categorias));
+    }    
+
+    @GetMapping("/isbn/nulos")
+    public ResponseEntity<List<LivroResp>> buscarPorISBNNulos () {
+        List<LivroResp> lista = service.buscarISBNNulo();
+
+        if(lista.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(lista);
+    }
+
+    @GetMapping("/")
+
+}

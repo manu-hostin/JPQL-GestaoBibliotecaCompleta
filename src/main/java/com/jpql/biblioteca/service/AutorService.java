@@ -1,5 +1,7 @@
 package com.jpql.biblioteca.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.jpql.biblioteca.dto.autor.AutorReq;
@@ -14,12 +16,22 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AutorService {
     
-    private AutorMapper mapper;
-    private AutorRepo repo;
+    private final AutorMapper mapper;
+    private final AutorRepo repo;
     
     public AutorResp cadastrarAutor (AutorReq req) {
         Autor autor = repo.save(mapper.paraEntidade(req));
 
         return mapper.paraResposta(autor);
     }
+
+    public List<AutorResp> buscarPorNomeContaining (String nome) {
+        List<Autor> autores = repo.findByNomeContainingIgnoreCase(nome);
+    
+        return autores.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    
 }

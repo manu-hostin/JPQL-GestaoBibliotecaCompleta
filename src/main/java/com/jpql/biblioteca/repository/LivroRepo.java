@@ -14,23 +14,52 @@ import com.jpql.biblioteca.model.Livro;
 @Repository
 public interface LivroRepo extends JpaRepository<Livro, Long>{
 
-    Optional<Livro> findByTitulo (String titulo); 
-    
-    @Query("""
-            SELECT l 
-            FROM Livro l
-            WHERE l.categoria = :cat
-            AND l.preco < :preco
-            """)
-    List<Livro> buscarLivroCategoriaPreco (@Param("cat") String categoria,
-                                            @Param("preco") BigDecimal preco);
+        Optional<Livro> findByTitulo (String titulo); 
+        
+        @Query("""
+                SELECT l 
+                FROM Livro l
+                WHERE l.categoria = :cat
+                AND l.preco < :preco
+                """)
+        List<Livro> buscarLivroCategoriaPreco (@Param("cat") String categoria,
+                                                @Param("preco") BigDecimal preco);
 
-    @Query("""
-            SELECT l
-            FROM Livro l
-            WHERE l.preco BETWEEN :precoUm AND :precoDois
-            """)
-    List<Livro> buscarBetweenPrecos (@Param("precoUm") BigDecimal precoUm,
+        @Query("""
+                SELECT l
+                FROM Livro l
+                WHERE l.preco BETWEEN :precoUm AND :precoDois
+                """)
+        List<Livro> buscarBetweenPrecos (@Param("precoUm") BigDecimal precoUm,
                                     @Param("precoDois") BigDecimal precoDois);
     
+        @Query("""
+                SELECT l
+                FROM Livro l
+                WHERE l.categoria IN :categoriasLista
+                """)
+        List<Livro> buscarPorCategorias (@Param("categoriasLista") List<String> categorias);
+
+        @Query("""
+                SELECT l
+                FROM Livro l
+                WHERE l.isbn is null
+                """)
+        List<Livro> buscarISBNNulo ();
+
+        @Query("""
+                SELECT l
+                FROM Livro l
+                WHERE l.editora.nome = :editora
+                ORDER BY l.titulo ASC
+                """)
+        List<Livro> ordenarPorTituloDaEditora (@Param("editora") String editora);
+
+        @Query("""
+                SELECT COUNT(l)
+                FROM Livro l
+                JOIN l.autores a
+                WHERE a.nacionalidade = :nac 
+                """)
+        Long buscarPorNacionalidadeAutor (@Param("nac") String nac);
 }

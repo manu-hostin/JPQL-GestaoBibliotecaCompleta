@@ -1,0 +1,26 @@
+package com.jpql.biblioteca.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jpql.biblioteca.dto.livro.LivroReq;
+import com.jpql.biblioteca.dto.livro.LivroResp;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/autores")
+@RequiredArgsConstructor
+public class AutorController {
+    
+    @PostMapping
+    public ResponseEntity<LivroResp> cadastrarLivro (@Valid @RequestBody LivroReq req) {
+        return ResponseEntity.status(HttpStatus.ACCEPTED)
+            .body(service.cadastrarLivro(req));
+    }
+}

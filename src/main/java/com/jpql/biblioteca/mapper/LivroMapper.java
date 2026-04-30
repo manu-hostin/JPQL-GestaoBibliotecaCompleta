@@ -36,7 +36,8 @@ public class LivroMapper {
             livro.getPreco(),
             livro.getDataPublicacao(),
             livro.getCategoria(),
-            livro.getEditora(),
+            livro.getEditora().getId(),
+            livro.getEditora().getNome(),
             livro.getAutores()
         );
     }

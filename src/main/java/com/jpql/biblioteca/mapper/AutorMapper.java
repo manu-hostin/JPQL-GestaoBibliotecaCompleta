@@ -18,7 +18,7 @@ public class AutorMapper {
         return autor;
     }
 
-     public static AutorResp paraResposta (Autor autor) {
+     public AutorResp paraResposta (Autor autor) {
         return new AutorResp(
             autor.getId(),
             autor.getNome(),

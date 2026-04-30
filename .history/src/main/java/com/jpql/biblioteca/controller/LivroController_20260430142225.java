@@ -1,0 +1,20 @@
+package com.jpql.biblioteca.controller;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jpql.biblioteca.service.LivroService;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/livros")
+@RequiredArgsConstructor
+public class LivroController {
+    
+    private final LivroService service;
+
+    @PostMapping
+    public Rest
+}

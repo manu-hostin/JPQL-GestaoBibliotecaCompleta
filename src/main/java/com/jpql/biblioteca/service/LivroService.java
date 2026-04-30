@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.jpql.biblioteca.dto.livro.LivroReq;
 import com.jpql.biblioteca.dto.livro.LivroResp;
+import com.jpql.biblioteca.mapper.AutorMapper;
 import com.jpql.biblioteca.mapper.LivroMapper;
 import com.jpql.biblioteca.model.Autor;
 import com.jpql.biblioteca.model.Editora;
@@ -21,11 +22,11 @@ import lombok.RequiredArgsConstructor;
 @Service
 public class LivroService {
     
-    private LivroMapper mapper;
-    private LivroRepo repo;
+    private final LivroMapper mapper;
+    private final LivroRepo repo;
     private final EditoraRepo editoraRepo;
     private final AutorRepo autorRepo;
-
+    private final AutorMapper mapperAutor;
 
     public LivroResp cadastrarLivro (LivroReq req) {
 
@@ -56,11 +57,38 @@ public class LivroService {
     }
 
     public List<LivroResp> buscarEntrePrecos (BigDecimal preco1, BigDecimal preco2) {
-        List<Livro> livros = repo.buscarBetweenPrecos(preco2, preco2);
+        List<Livro> livros = repo.buscarBetweenPrecos(preco1, preco2);
 
         return livros.stream()
             .map(mapper::paraResposta)
             .toList();
     }
 
+    public List<LivroResp> buscarPorCategorias (List<String> listaCategorias) {
+        List<Livro> livros = repo.buscarPorCategorias(listaCategorias);
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public List<LivroResp> buscarISBNNulo () {
+        List<Livro> livrosNulos = repo.buscarISBNNulo();
+
+        return livrosNulos.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+    
+    public List<LivroResp> ordenarPorTituloEditora (String editora) {
+        List<Livro> livros = repo.ordenarPorTituloDaEditora(editora);
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public Long buscarLivroPorNacionalidadeAutor (String nacionalidade) {
+        return repo.buscarPorNacionalidadeAutor(nacionalidade);
+    }
 }

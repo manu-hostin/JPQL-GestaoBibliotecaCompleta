@@ -1,0 +1,40 @@
+package com.jpql.biblioteca.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jpql.biblioteca.dto.livro.LivroReq;
+import com.jpql.biblioteca.dto.livro.LivroResp;
+import com.jpql.biblioteca.service.LivroService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/livros")
+@RequiredArgsConstructor
+public class LivroController {
+    
+    private final LivroService service;
+
+    @PostMapping
+    public ResponseEntity<LivroResp> cadastrarLivro (@Valid @RequestBody LivroReq req) {
+        return ResponseEntity.status(HttpStatus.ACCEPTED)
+            .body(service.cadastrarLivro(req));
+    }
+
+    @GetMapping("/{titulo}")
+    public ResponseEntity<LivroResp> buscarPorTitulo (@PathVariable String titulo) {
+        return ResponseEntity.status(HttpStatus.OK)
+            .body(service.buscarPorTitulo(titulo));
+    }
+
+    @GetMapping("/{categoria}/{preco}")
+    public ResponseEntity<List<LivroResp>> buscarPorCa
+}

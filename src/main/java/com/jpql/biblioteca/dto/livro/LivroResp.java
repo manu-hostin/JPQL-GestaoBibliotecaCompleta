@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.jpql.biblioteca.model.Autor;
-import com.jpql.biblioteca.model.Editora;
 
 public record LivroResp(
 
@@ -15,7 +14,8 @@ public record LivroResp(
     BigDecimal preco,
     LocalDate dataPublicacao,
     String categoria,
-    Editora editora,          // Apenas o ID para vincular
-    List<Autor> autoresIds
+    Long editoraId,
+    String nomeEditora,          // Apenas o ID para vincular
+    List<Autor> autores
 
 ) {}
