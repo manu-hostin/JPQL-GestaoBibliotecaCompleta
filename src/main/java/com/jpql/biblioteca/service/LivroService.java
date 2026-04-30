@@ -5,9 +5,12 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.jpql.biblioteca.dto.LivroAutorProjection;
+import com.jpql.biblioteca.dto.LivroMinimoProjection;
+import com.jpql.biblioteca.dto.LivroResumoProjection;
+import com.jpql.biblioteca.dto.LivroTituloProjection;
 import com.jpql.biblioteca.dto.livro.LivroReq;
 import com.jpql.biblioteca.dto.livro.LivroResp;
-import com.jpql.biblioteca.mapper.AutorMapper;
 import com.jpql.biblioteca.mapper.LivroMapper;
 import com.jpql.biblioteca.model.Autor;
 import com.jpql.biblioteca.model.Editora;
@@ -26,7 +29,6 @@ public class LivroService {
     private final LivroRepo repo;
     private final EditoraRepo editoraRepo;
     private final AutorRepo autorRepo;
-    private final AutorMapper mapperAutor;
 
     public LivroResp cadastrarLivro (LivroReq req) {
 
@@ -90,5 +92,77 @@ public class LivroService {
 
     public Long buscarLivroPorNacionalidadeAutor (String nacionalidade) {
         return repo.buscarPorNacionalidadeAutor(nacionalidade);
+    }
+
+    public List<String> buscarTituloPorCategoria (String categoria) {
+       return repo.buscarTituloPorCategoria(categoria);
+    }
+
+    public List<LivroResp> buscarLivrosPorNomeAutor (String nome) {
+        List<Livro> livros = repo.buscarLivroPorNomeAutor(nome);
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public List<LivroResp> buscarLivrosPorNomeAutorCompleto (String nome) {
+        List<Livro> livros = repo.buscarLivroPorNomeAutorCompleto(nome);
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public Double mediaPrecoPorNomeEditora (String nome) {
+        return repo.mediaDePrecosPorNomeEditora(nome);
+    }
+
+    public List<LivroResp> buscarLivrosPrecoAcimaMedia () {
+        List<Livro> livros = repo.buscarLivrosComPrecoAcimaMedia();
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public List<LivroResp> buscarLivrosDe2023 () {
+        List<Livro> livros = repo.livrosDe2023();
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public List<LivroResp> livrosAutoresBrasileiros () {
+        List<Livro> livros = repo.livrosDeAutoresBrasileiros();
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public List<LivroResp> buscarPorCategoriaLOWER (String cat) {
+        List<Livro> livros = repo.buscarPorCategoriaLOWER(cat);
+
+        return livros.stream()
+            .map(mapper::paraResposta)
+            .toList();
+    }
+
+    public List<LivroMinimoProjection> testeLivroMinimoProjections () {
+        return repo.testeLivroMinimoProjections();
+    }
+
+    public List<LivroAutorProjection> buscarLivrosPorNacionalidade(String nac) {
+        return repo.buscarLivrosAutoresPorNacionalidade(nac);
+    }
+
+    public List<LivroTituloProjection> buscarTitulos(String categoria) {
+        return repo.findByCategoria(categoria, LivroTituloProjection.class);
+    }
+
+    public List<LivroResumoProjection> buscarResumo(String categoria) {
+        return repo.findByCategoria(categoria, LivroResumoProjection.class);
     }
 }

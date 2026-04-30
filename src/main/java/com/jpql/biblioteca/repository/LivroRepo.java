@@ -9,12 +9,15 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import com.jpql.biblioteca.dto.LivroAutorProjection;
+import com.jpql.biblioteca.dto.LivroMinimoProjection;
 import com.jpql.biblioteca.model.Livro;
 
 @Repository
 public interface LivroRepo extends JpaRepository<Livro, Long>{
 
         Optional<Livro> findByTitulo (String titulo); 
+        <T> List<T> findByCategoria(String categoria, Class<T> type);
         
         @Query("""
                 SELECT l 
@@ -62,4 +65,87 @@ public interface LivroRepo extends JpaRepository<Livro, Long>{
                 WHERE a.nacionalidade = :nac 
                 """)
         Long buscarPorNacionalidadeAutor (@Param("nac") String nac);
+
+        @Query("""
+                SELECT l.titulo
+                FROM Livro l
+                WHERE l.categoria = :cat
+                """)
+        List<String> buscarTituloPorCategoria (@Param("cat") String categoria);
+
+        @Query("""
+                SELECT l
+                FROM Livro l
+                JOIN l.autores a
+                WHERE a.nome = :nome
+                """)
+        List<Livro> buscarLivroPorNomeAutor (@Param("nome") String nome);
+
+        @Query("""
+                SELECT l
+                FROM Livro l
+                JOIN FETCH l.autores a
+                WHERE a.nome = :nome
+                """)
+        List<Livro> buscarLivroPorNomeAutorCompleto (@Param("nome") String nome);
+
+        @Query("""
+                SELECT AVG(l.preco)
+                FROM Livro l
+                WHERE l.editora.nome = :nome
+                """)
+        Double mediaDePrecosPorNomeEditora (@Param("nome") String nome);
+
+        @Query("""
+                SELECT l
+                FROM Livro l
+                WHERE l.preco > (
+                        SELECT AVG(l2.preco)
+                        FROM Livro l2
+                )
+                """)
+        List<Livro> buscarLivrosComPrecoAcimaMedia ();
+
+        @Query("""
+                SELECT l
+                FROM Livro l
+                WHERE dataPublicacao = 2023
+                """)
+        public List<Livro> livrosDe2023 ();
+
+        @Query(value = """
+                SELECT l.*
+                FROM Livro l
+                JOIN livro_autores la ON l.id = la.livro_id
+                JOIN autor a ON a.id = la.autores_id
+                WHERE a.nacionalidade = 'Brasileiro'
+                """, nativeQuery=true)
+        public List<Livro> livrosDeAutoresBrasileiros ();
+
+        @Query(value = """
+                SELECT l.*
+                FROM Livro l
+                WHERE LOWER(categoria) = LOWER(:cat)
+                """, nativeQuery=true)
+        public List<Livro> buscarPorCategoriaLOWER (@Param("cat") String cat);
+
+        @Query("""
+                SELECT l.titulo,
+                        l.preco
+                FROM Livro
+                """)
+        public List<LivroMinimoProjection> testeLivroMinimoProjections ();
+
+        @Query(value = """
+                SELECT 
+                        l.titulo AS titulo,
+                        a.nome AS nomeAutor
+                FROM livro l
+                JOIN livro_autores la ON l.id = la.livro_id
+                JOIN autor a ON a.id = la.autores_id
+                WHERE LOWER(a.nacionalidade) = LOWER(:nac)
+                """, nativeQuery = true)
+        List<LivroAutorProjection> buscarLivrosAutoresPorNacionalidade(@Param("nac") String nac);
+
+
 }
